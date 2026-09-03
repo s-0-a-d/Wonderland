@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Changelog - Wonderland Script</title>
+  <title>Wonderland Script - Features</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -12,8 +12,9 @@
       --muted: #9ca3af;
       --accent: #60a5fa;
       --border: #2d3142;
-      --added: #34d399;
-      --warning: #fbbf24;
+      --visual: #34d399;
+      --player: #60a5fa;
+      --tool: #fbbf24;
     }
 
     * {
@@ -36,70 +37,58 @@
     }
 
     header {
-      margin-bottom: 48px;
+      margin-bottom: 40px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 24px;
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 700;
       letter-spacing: -0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
     }
 
-    .version {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-bottom: 28px;
-    }
-
-    .version-header {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .version-number {
-      font-size: 1.45rem;
-      font-weight: 700;
+    .last-update {
+      font-size: 0.95rem;
       color: var(--accent);
+      background: rgba(96, 165, 250, 0.1);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
     .section {
-      margin-bottom: 18px;
-    }
-
-    .section:last-child {
-      margin-bottom: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
     }
 
     .section-title {
-      font-size: 0.85rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 12px;
-      color: var(--added);
+      margin-bottom: 16px;
     }
+
+    .section-title.visual { color: var(--visual); }
+    .section-title.player { color: var(--player); }
+    .section-title.tool { color: var(--tool); }
 
     ul {
       list-style: none;
-      padding-left: 0;
     }
 
     li {
       position: relative;
-      padding-left: 20px;
+      padding-left: 22px;
       margin-bottom: 10px;
       color: #d1d5db;
     }
@@ -109,21 +98,22 @@
       position: absolute;
       left: 0;
       color: var(--muted);
+      font-size: 1.1rem;
     }
 
     .note {
       margin-top: 6px;
-      margin-left: 20px;
-      font-size: 0.9rem;
-      color: var(--warning);
+      margin-left: 22px;
+      font-size: 0.88rem;
+      color: #fbbf24;
       background: rgba(251, 191, 36, 0.08);
-      border-left: 3px solid var(--warning);
-      padding: 8px 12px;
+      border-left: 3px solid #fbbf24;
+      padding: 7px 12px;
       border-radius: 0 6px 6px 0;
     }
 
     footer {
-      margin-top: 60px;
+      margin-top: 50px;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
@@ -131,44 +121,82 @@
 
     @media (max-width: 600px) {
       body { padding: 24px 16px; }
-      .version { padding: 20px; }
-      h1 { font-size: 1.8rem; }
+      .section { padding: 20px; }
+      h1 { font-size: 1.75rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Changelog</h1>
-      <p class="subtitle">Wonderland Script (idk_367.5)</p>
+      <h1>Wonderland Script</h1>
+      <p class="subtitle">idk_367.5</p>
+      <div class="last-update">
+        Last updated: <span id="lastUpdate"></span>
+      </div>
     </header>
 
-    <!-- Version 1.0 -->
-    <div class="version">
-      <div class="version-header">
-        <span class="version-number">V1.0</span>
-      </div>
+    <!-- Visual Tab -->
+    <div class="section">
+      <div class="section-title visual">Visual Tab</div>
+      <ul>
+        <li>Esp Lumins</li>
+        <li>Esp Monster</li>
+        <li>Esp Zippy</li>
+        <li>Esp Fake Doors</li>
+        <li>Esp PowerStations</li>
+        <li>Esp Wander</li>
+        <li>Fullbright</li>
+        <li>No Fog</li>
+        <li>Anti Camera Shake</li>
+      </ul>
+    </div>
 
-      <div class="section">
-        <div class="section-title">Features</div>
-        <ul>
-          <li>Infinite stamina</li>
-          <li>ESP (Zippy, Lumins, Monsters, Fake Doors)</li>
-          <li>
-            Auto Skillcheck (Ballerina, Jester, Tiltjack)
-            <div class="note">
-              ⚠ When your FPS is too low, Ballerina and Jester can still kill you even after you complete the skill check
-            </div>
-          </li>
-          <li>Anti camera shake</li>
-          <li>No UI</li>
-        </ul>
-      </div>
+    <!-- Player Tab -->
+    <div class="section">
+      <div class="section-title player">Player Tab</div>
+      <ul>
+        <li>Infinite Stamina</li>
+        <li>
+          Auto Skillcheck (Ballerina, Jester, Tiltjack)
+          <div class="note">
+            ⚠ When your FPS is too low, Ballerina and Jester can still kill you even after completing the skillcheck
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Tool Tab -->
+    <div class="section">
+      <div class="section-title tool">Tool Tab</div>
+      <ul>
+        <li>Bypass Cooldown Swing Hammer</li>
+        <li>Hammer Aura</li>
+      </ul>
     </div>
 
     <footer>
       Wonderland Script • idk_367.5
     </footer>
   </div>
+
+  <script>
+    // 3 September 2026 15:00 GMT+7 = 08:00 UTC
+    const lastUpdateUTC = new Date("2026-09-03T08:00:00Z");
+
+    const options = {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZoneName: 'short'
+    };
+
+    // Automatically displays in the viewer's local timezone
+    document.getElementById("lastUpdate").textContent = 
+      lastUpdateUTC.toLocaleString(undefined, options);
+  </script>
 </body>
-  </html>
+</html>
